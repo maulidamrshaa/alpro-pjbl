@@ -1,24 +1,20 @@
-# Data paket layanan menggunakan list bersarang: [kode, nama_paket, tarif_per_m2]
+
 PAKET_LUAS = [
     ["1", "Standard Clean", 3500],
     ["2", "Deep & Sanitizing Clean", 6000],
     ["3", "Post-Renovation Clean", 8500],
 ]
 
-# List untuk menyimpan semua transaksi pesanan:
-# [kode_order, nama_klien, alamat, nama_paket, luas_m2, kategori, biaya_tambahan, subtotal, potongan, total_akhir, metode_bayar, status_bayar]
+
 riwayat_pesanan = []
 
-# List untuk menyimpan ulasan jasa toko setelah pesanan selesai (berupa komentar saja):
-# [kode_order, nama_klien, komentar]
+
 daftar_review = []
 
 
-# ==========================================
-# 1. ALUR MENU UTAMA (main)
-# ==========================================
+
 def main():
-    """Loop utama program."""
+    
     while True:
         print("\n=== MENU UTAMA ===")
         print("1. Buat Pesanan Baru")
@@ -41,11 +37,11 @@ def main():
             print("Menu tidak dikenal, silakan pilih 1, 2, 3, atau 4.")
 
 
-# ==========================================
-# 2. ALUR MENU 1 - BUAT PESANAN BARU
-# ==========================================
+
+
+
 def tampilkan_daftar_paket():
-    """Menampilkan pilihan paket pembersihan per m² dari list."""
+    
     print("\n" + "=" * 52)
     print("     PEMESANAN JASA PEMBERSIHAN (PER LUAS M²)")
     print("=" * 52)
@@ -58,7 +54,6 @@ def tampilkan_daftar_paket():
 
 
 def cari_paket(kode_input):
-    """Mencari data paket dari list PAKET_LUAS berdasarkan kode."""
     for paket in PAKET_LUAS:
         if paket[0] == kode_input:
             return paket
@@ -66,7 +61,6 @@ def cari_paket(kode_input):
 
 
 def tentukan_kategori_rumah(luas_m2):
-    """Menentukan kategori ukuran rumah dan biaya tambahan (jika ada)."""
     if luas_m2 <= 60:
         return "Tipe Kecil (<= 60 m²)", 0
     elif luas_m2 <= 120:
@@ -76,7 +70,6 @@ def tentukan_kategori_rumah(luas_m2):
 
 
 def hitung_biaya_luas(tarif_m2, luas_m2, punya_member):
-    """Menghitung subtotal, biaya tambahan ukuran, diskon, dan total akhir."""
     kategori, biaya_tambahan = tentukan_kategori_rumah(luas_m2)
     subtotal = int(tarif_m2 * luas_m2) + biaya_tambahan
 
@@ -95,7 +88,6 @@ def hitung_biaya_luas(tarif_m2, luas_m2, punya_member):
 
 
 def proses_pembayaran(total_akhir):
-    """Memproses pembayaran pesanan menggunakan metode Tunai atau QRIS."""
     print("\n--- PEMBAYARAN PESANAN ---")
     print(f"Total yang harus dibayar: Rp{total_akhir:,}")
     print("1. Tunai")
@@ -129,7 +121,7 @@ def proses_pembayaran(total_akhir):
 
 
 def minta_komentar_jasa(pesanan):
-    """Meminta komentar ulasan jasa toko setelah pesanan selesai dibuat."""
+
     while True:
         komentar = input("Tulis komentar ulasan jasa toko: ").strip()
         if komentar:
@@ -141,7 +133,7 @@ def minta_komentar_jasa(pesanan):
 
 
 def tambah_pesanan():
-    """Mengambil input pelanggan, memproses pembayaran, dan menyimpan pesanan baru."""
+    
     tampilkan_daftar_paket()
 
     nama_klien = input("Nama pelanggan: ").strip().title()
@@ -213,11 +205,11 @@ def tambah_pesanan():
         minta_komentar_jasa(pesanan)
 
 
-# ==========================================
-# 3. ALUR MENU 2 - LIHAT SEMUA PESANAN
-# ==========================================
+
+
+
 def lihat_semua_pesanan():
-    """Menampilkan seluruh pesanan yang tercatat beserta total omzet."""
+    
     print("\n=== DAFTAR PESANAN BERBASIS LUAS RUMAH ===")
     if not riwayat_pesanan:
         print("Belum ada pesanan tercatat.")
@@ -236,11 +228,12 @@ def lihat_semua_pesanan():
     print(f"Total Omzet     : Rp{total_omzet:,}")
 
 
-# ==========================================
-# 4. ALUR MENU 3 - LIHAT REVIEW
-# ==========================================
+
+
+
+
 def lihat_review():
-    """Menampilkan seluruh komentar ulasan jasa toko yang telah diberikan."""
+    
     print("\n=== DAFTAR ULASAN JASA TOKO ===")
     if not daftar_review:
         print("Belum ada komentar ulasan tercatat.")
@@ -253,8 +246,7 @@ def lihat_review():
     print(f"Total Ulasan : {len(daftar_review)}")
 
 
-# ==========================================
-# 5. TITIK MULAI EKSEKUSI PROGRAM
-# ==========================================
+
+
 if __name__ == "__main__":
     main()
