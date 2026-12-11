@@ -14,14 +14,36 @@ riwayat_pesanan = []
 daftar_review = []
 
 
-def cari_paket(kode_input):
-    """Mencari data paket dari list PAKET_LUAS berdasarkan kode."""
-    for paket in PAKET_LUAS:
-        if paket[0] == kode_input:
-            return paket
-    return None
+# ==========================================
+# 1. ALUR MENU UTAMA (main)
+# ==========================================
+def main():
+    """Loop utama program."""
+    while True:
+        print("\n=== MENU UTAMA ===")
+        print("1. Buat Pesanan Baru")
+        print("2. Lihat Semua Pesanan")
+        print("3. Lihat Review")
+        print("4. Keluar")
+
+        menu = input("Pilih menu (1/2/3/4): ").strip()
+
+        if menu == "1":
+            tambah_pesanan()
+        elif menu == "2":
+            lihat_semua_pesanan()
+        elif menu == "3":
+            lihat_review()
+        elif menu == "4":
+            print("Program selesai. Terima kasih!")
+            break
+        else:
+            print("Menu tidak dikenal, silakan pilih 1, 2, 3, atau 4.")
 
 
+# ==========================================
+# 2. ALUR MENU 1 - BUAT PESANAN BARU
+# ==========================================
 def tampilkan_daftar_paket():
     """Menampilkan pilihan paket pembersihan per m² dari list."""
     print("\n" + "=" * 52)
@@ -33,6 +55,14 @@ def tampilkan_daftar_paket():
         tarif = paket[2]
         print(f"[{kode}] {nama} -> Rp{tarif:,}/m²")
     print("=" * 52)
+
+
+def cari_paket(kode_input):
+    """Mencari data paket dari list PAKET_LUAS berdasarkan kode."""
+    for paket in PAKET_LUAS:
+        if paket[0] == kode_input:
+            return paket
+    return None
 
 
 def tentukan_kategori_rumah(luas_m2):
@@ -183,6 +213,9 @@ def tambah_pesanan():
         minta_komentar_jasa(pesanan)
 
 
+# ==========================================
+# 3. ALUR MENU 2 - LIHAT SEMUA PESANAN
+# ==========================================
 def lihat_semua_pesanan():
     """Menampilkan seluruh pesanan yang tercatat beserta total omzet."""
     print("\n=== DAFTAR PESANAN BERBASIS LUAS RUMAH ===")
@@ -203,6 +236,9 @@ def lihat_semua_pesanan():
     print(f"Total Omzet     : Rp{total_omzet:,}")
 
 
+# ==========================================
+# 4. ALUR MENU 3 - LIHAT REVIEW
+# ==========================================
 def lihat_review():
     """Menampilkan seluruh komentar ulasan jasa toko yang telah diberikan."""
     print("\n=== DAFTAR ULASAN JASA TOKO ===")
@@ -217,29 +253,8 @@ def lihat_review():
     print(f"Total Ulasan : {len(daftar_review)}")
 
 
-def main():
-    """Loop utama program."""
-    while True:
-        print("\n=== MENU UTAMA ===")
-        print("1. Buat Pesanan Baru")
-        print("2. Lihat Semua Pesanan")
-        print("3. Lihat Review")
-        print("4. Keluar")
-
-        menu = input("Pilih menu (1/2/3/4): ").strip()
-
-        if menu == "1":
-            tambah_pesanan()
-        elif menu == "2":
-            lihat_semua_pesanan()
-        elif menu == "3":
-            lihat_review()
-        elif menu == "4":
-            print("Program selesai. Terima kasih!")
-            break
-        else:
-            print("Menu tidak dikenal, silakan pilih 1, 2, 3, atau 4.")
-
-
+# ==========================================
+# 5. TITIK MULAI EKSEKUSI PROGRAM
+# ==========================================
 if __name__ == "__main__":
     main()
